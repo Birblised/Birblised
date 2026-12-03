@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Desk</title>
+<meta name="description" content="An archive of true stories of the unexplained, scary and creepy, from the US and beyond. Sort through the case files, pick one, read it or have it read aloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="lamp" aria-hidden="true"></div>
+
+<header class="top band">
+  <div class="brand">
+    <h1>Night Desk</h1>
+    <p>True stories of the unexplained, scary and creepy, from the US and beyond. Pick a folder, read it, or let it be read to you.</p>
+  </div>
+  <div class="actions">
+    <label class="search">
+      <span class="sr">Search the case files</span>
+      <input id="q" type="search" placeholder="Search titles, places, tags" autocomplete="off">
+    </label>
+    <button id="pick" class="btn btn-ink" type="button">Pick one for me</button>
+  </div>
+</header>
+
+<nav class="tabs band" aria-label="Categories">
+  <div class="tabrow" id="tabs" role="tablist"></div>
+</nav>
+
+<section class="filters band" aria-label="Sort and filter">
+  <div class="filterrow">
+    <label>Region
+      <select id="region">
+        <option value="">Everywhere</option>
+        <option value="us">United States</option>
+        <option value="beyond">Beyond the US</option>
+      </select>
+    </label>
+    <label>Status
+      <select id="status">
+        <option value="">Any</option>
+        <option>Documented</option>
+        <option>Disputed</option>
+        <option>Legend</option>
+      </select>
+    </label>
+    <label>Fright
+      <select id="fright">
+        <option value="">Any</option>
+        <option value="1-2">Gentle (1–2)</option>
+        <option value="3">Unsettling (3)</option>
+        <option value="4-5">Lamp stays on (4–5)</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="desk">Desk order</option>
+        <option value="old">Oldest case first</option>
+        <option value="new">Newest case first</option>
+        <option value="fright">Most frightening</option>
+        <option value="short">Shortest read</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </label>
+    <label class="check"><input id="unread" type="checkbox"> Unread only</label>
+    <button id="reset" class="btn btn-quiet" type="button">Clear</button>
+  </div>
+  <details class="tagbox">
+    <summary>Tags <span id="tagcount"></span></summary>
+    <div id="tags" class="tags"></div>
+  </details>
+</section>
+
+<main class="band desk-wrap">
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="desk" id="desk"></div>
+  <div class="empty" id="empty" hidden>
+    <p>No case files match. The drawer is empty.</p>
+    <button class="btn btn-ink" type="button" id="reset2">Clear filters</button>
+  </div>
+</main>
+
+<footer class="band foot">
+  <p>Every story here is an original retelling of a real case or a recorded legend, with its sources listed at the end. Status tells you how solid the record is: <b>Documented</b> means the records agree on what happened, <b>Disputed</b> means the core facts are argued over, <b>Legend</b> means it was passed down with little written at the time.</p>
+  <p>Read aloud uses your browser's built-in voices. Bookmarks and reading progress stay in this browser only.</p>
+</footer>
+
+<!-- Reader -->
+<div class="reader" id="reader" hidden>
+  <div class="scrim" data-close></div>
+  <article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="r-title" tabindex="-1">
+    <div class="sheetbar">
+      <button class="btn btn-quiet" type="button" data-close aria-label="Close and return to the desk">Back to desk</button>
+      <div class="sheetbar-r">
+        <button class="btn btn-quiet icon" type="button" id="smaller" aria-label="Smaller text">A−</button>
+        <button class="btn btn-quiet icon" type="button" id="bigger" aria-label="Larger text">A+</button>
+        <button class="btn btn-quiet" type="button" id="lampoff" aria-pressed="false">Lamp off</button>
+        <button class="btn btn-quiet" type="button" id="r-mark" aria-pressed="false">Bookmark</button>
+      </div>
+    </div>
+    <div class="paper" id="paper">
+      <p class="r-case" id="r-case"></p>
+      <h2 id="r-title"></h2>
+      <dl class="meta" id="r-meta"></dl>
+      <p class="r-sum" id="r-sum"></p>
+      <div class="r-body" id="r-body"></div>
+      <p class="end">End of file.</p>
+      <div class="r-src">
+        <h3>Sources</h3>
+        <ul id="r-src"></ul>
+      </div>
+      <div class="r-nav">
+        <button class="btn btn-quiet" type="button" id="prev">Previous file</button>
+        <button class="btn btn-ink" type="button" id="next">Next file</button>
+      </div>
+    </div>
+    <div class="player" id="player">
+      <div class="p-btns">
+        <button class="btn btn-quiet icon" type="button" id="back" aria-label="Previous paragraph">⏮</button>
+        <button class="btn btn-play" type="button" id="play">Read aloud</button>
+        <button class="btn btn-quiet icon" type="button" id="fwd" aria-label="Next paragraph">⏭</button>
+        <button class="btn btn-quiet" type="button" id="stop">Stop</button>
+      </div>
+      <div class="p-opts">
+        <label>Voice <select id="voice"></select></label>
+        <label>Speed <input id="rate" type="range" min="0.6" max="1.6" step="0.1" value="1"><output id="rate-o">1.0×</output></label>
+      </div>
+      <p class="p-state" id="p-state" aria-live="polite"></p>
+    </div>
+  </article>
+</div>
+
+<script src="js/stories.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
