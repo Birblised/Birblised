@@ -10,6 +10,7 @@
             "Legend" (passed down; little contemporary record)
   fright    1 (gentle) to 5 (keep the lamp on)
   body      array of paragraphs
+  via       optional: the archive the case was found in (shown in the reader)
 */
 window.STORIES = [
 {
@@ -396,6 +397,87 @@ window.STORIES = [
   ],
   sources: [
     { label: "Wikipedia: Kentucky meat shower", url: "https://en.wikipedia.org/wiki/Kentucky_meat_shower" }
+  ]
+}
+,
+{
+  id: "ariel-school",
+  title: "Morning Break at Ariel School",
+  place: "Ruwa, near Harare, Zimbabwe",
+  region: "beyond",
+  year: 1994,
+  category: "unexplained",
+  status: "Disputed",
+  fright: 3,
+  tags: ["children", "close encounter", "mass sighting", "UFO"],
+  via: "AFU, Archives for the Unexplained (Sweden): Ariel School case file",
+  summary: "Sixty-two schoolchildren run in from the playground with the same story: something came down in the long grass, and small figures in black stepped out.",
+  body: [
+    "Ariel School was a small private primary school on the edge of Ruwa, a town east of Harare. Beyond its playing field lay a strip of rough ground the children were told to keep out of: long grass, thorn bushes and trees, thick enough to hide a child.",
+    "Two nights earlier, on 14 September 1994, a brilliant fireball had crossed the skies of southern Africa and been seen across several countries. Astronomers put it down to a meteor or space debris burning up. The local investigator Cynthia Hind, who had spent years collecting UFO reports across the continent, was flooded with calls about it.",
+    "On Friday 16 September, at about ten in the morning, the children went out for their break. The teachers had gone into the staff room for a meeting. According to the accounts Hind later gathered, the only adult outside was the woman who ran the tuck shop.",
+    "A group of children, sixty-two of them by Hind's count, aged from about six to twelve, said they saw several silvery objects come down into the rough ground beyond the field. Then they saw one or two small figures, about a metre tall, dressed in shiny black, with very large eyes. Some children said a figure looked straight at them. Some of the younger ones thought they were tokoloshe, the small mischievous spirits of local folklore, and burst into tears, afraid of being eaten. One boy at first thought he was looking at a man in a tracksuit, until he saw the hair and the eyes.",
+    "When the bell rang, they ran back to class talking all at once. The teachers did not take it seriously. The next day, worried parents began to phone the school.",
+    "Hind arrived within days and asked the children to draw what they had seen. The drawings, from children of different backgrounds and ages, look strikingly alike. Later that year the Harvard psychiatrist John Mack, already famous for his work with people who said they had been abducted, came to interview them too. Several children told him they had felt the beings were warning them about the harm humans were doing to the Earth.",
+    "Sceptics point to the fireball two days earlier, to the way excitement spreads through a school, and to outbreaks of shared panic recorded in other schools. Many of the former pupils, now adults scattered across the world, still say the same thing they said at ten years old: they know what they saw."
+  ],
+  sources: [
+    { label: "AFU: Ariel School case file (press cuttings, Cynthia Hind's articles, later coverage)", url: "https://files.afu.se/Downloads/?dir=Topics/0%20-%20Cases/1994%2009%20-%20Ariel%20school" },
+    { label: "Mail & Guardian: Remembering Zimbabwe's great alien invasion (2014)", url: "https://mg.co.za/article/2014-09-04-remembering-zimbabwes-great-alien-invasion/" },
+    { label: "Wikipedia: Ariel School UFO incident", url: "https://en.wikipedia.org/wiki/Ariel_School_UFO_incident" }
+  ]
+},
+{
+  id: "kolmjarv-ghost-rocket",
+  title: "What Fell Into Lake Kölmjärv",
+  place: "Lake Kölmjärv, Norrbotten, Sweden",
+  region: "beyond",
+  year: 1946,
+  category: "unexplained",
+  status: "Documented",
+  fright: 2,
+  tags: ["ghost rockets", "lake", "military search", "lights in the sky"],
+  via: "AFU, Archives for the Unexplained (Sweden): ghost rocket documents, translated",
+  summary: "In the summer of the ghost rockets, two witnesses watch something with wings dive into a northern Swedish lake. The army searches for three weeks.",
+  body: [
+    "In the summer of 1946, the skies over Sweden filled with things nobody could name. People reported fast, cigar-shaped objects, some trailing fire, some silent, many crossing from the east. The newspapers called them ghost rockets. By the end of the year the military had received around two thousand reports. With the war only a year over, many feared they were secret weapons being tested over Swedish soil.",
+    "On 19 July, near Lake Kölmjärv in the far north of the country, two witnesses said they heard a roar and saw a grey object, rocket-shaped and about two metres long, with something like wings, dive into the lake. There was a burst of water, and then nothing.",
+    "The next day a small army team arrived, led by a young lieutenant, Karl-Gösta Bartoll. His report survives, and it is a careful, almost obsessive document. The impact site was easy to find: reeds had been thrown up and water-lily roots as thick as a wrist torn out, lying in a rough half circle. The witnesses agreed on the direction and angle of the fall, about forty-five degrees. The team concluded that something had very probably hit the water.",
+    "Then they looked for it. For ten days the men probed the lake bed by hand in a grid, two or three times on every square metre, around thirty-five thousand probes in all. They tried electrical mine detectors. They checked the water for oil. When that found nothing, they borrowed an ore-detecting instrument from the Boliden mining company, with two of its specialists, and swept the area again. They marked suspicious spots and tested each one. They surveyed the lake's outlet to see whether it could be drained. They searched the woods to the east in case the object had bounced on.",
+    "On 10 August, Bartoll signed off his conclusion. In the area searched, there was certainly no metal object larger than a quarter of a square metre, and probably nothing smaller either. Something made of anything other than metal, he added, might have been missed.",
+    "Most ghost rocket sightings were later put down to meteors, and a few scraps found elsewhere turned out to be ordinary slag or coke. But nobody ever found out what tore up the lilies at Kölmjärv."
+  ],
+  sources: [
+    { label: "AFU: Kölmjärv documents (search report by Lt Bartoll, 10 Aug 1946, in Swedish and English)", url: "https://files.afu.se/Downloads/?dir=UFO-reports/Scandinavia/GR%20translations/46-07-19%20K%C3%B6lmj%C3%A4rv%20rocket%20crash" },
+    { label: "AFU: Ghost rockets wave 1946", url: "https://files.afu.se/Downloads/?dir=UFO-reports/Scandinavia/Ghost_rockets_wave_1946" },
+    { label: "Wikipedia: Ghost rockets", url: "https://en.wikipedia.org/wiki/Ghost_rockets" }
+  ]
+},
+{
+  id: "rendlesham-forest",
+  title: "Lights in Rendlesham Forest",
+  place: "Rendlesham Forest, Suffolk, England",
+  region: "beyond",
+  year: 1980,
+  category: "creepy",
+  status: "Disputed",
+  fright: 3,
+  tags: ["military", "forest", "lights in the sky", "UFO"],
+  via: "AFU, Archives for the Unexplained (Sweden): Rendlesham case folder",
+  summary: "On Boxing Day night, US Air Force guards see strange lights in the trees beyond their base, and walk in to look. Their deputy commander follows with a tape recorder.",
+  body: [
+    "In 1980, two RAF bases in Suffolk, Bentwaters and Woodbridge, were run by the United States Air Force. Between them lay Rendlesham Forest, a dark plantation of pines.",
+    "In the early hours of 26 December, a security patrol at the east gate of Woodbridge saw lights coming down into the forest. Thinking an aircraft might have crashed, three airmen were sent out to look. What they described later was not a crash. They reported a glowing object among the trees, lights of red and blue, and an animal panic in a nearby farm. One of them, Jim Penniston, later said he got close enough to touch a small, smooth, triangular craft covered in symbols, though that detail only appeared in his account years afterwards.",
+    "In daylight, the airmen found three small depressions in the ground in a triangle, and broken branches overhead. Local police came out and saw nothing but a lighthouse flashing in the distance.",
+    "Two nights later, the deputy base commander, Lieutenant Colonel Charles Halt, led a team into the forest himself, carrying a pocket tape recorder. On the tape, you can hear the men's voices tighten as they move through the dark: a red light like an eye, winking, moving through the trees, breaking into pieces. Later they watched lights in the sky that, Halt said, sent down narrow beams.",
+    "In January 1981, Halt wrote a one-page memo to the British Ministry of Defence titled Unexplained Lights. It recorded the depressions, a radiation reading he considered higher than normal, and what his team had seen. The memo was released in 1983 and the case became Britain's most famous UFO story.",
+    "Sceptics, led by the writer Ian Ridpath, have argued that the airmen saw a bright meteor on the first night, and then the beam of the Orford Ness lighthouse, sweeping through the trees from just a few miles away, which lines up with the direction on Halt's tape. The 'landing marks' may have been rabbit diggings.",
+    "The men who were there have spent four decades disagreeing with that, and sometimes with each other. The tape still exists. Listen to it, and what you hear is not proof of anything except that they were afraid."
+  ],
+  sources: [
+    { label: "AFU: Rendlesham case folder (base security manuals, maps)", url: "https://files.afu.se/Downloads/?dir=UFO-reports/United%20Kingdom/1980%2012%20-%20Rendlesham" },
+    { label: "Wikipedia: Rendlesham Forest incident", url: "https://en.wikipedia.org/wiki/Rendlesham_Forest_incident" },
+    { label: "Ian Ridpath: The Rendlesham Forest UFO case", url: "http://www.ianridpath.com/ufo/rendlesham.html" }
   ]
 }
 ];

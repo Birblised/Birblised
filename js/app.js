@@ -67,7 +67,11 @@
   function renderTabs() {
     $("tabs").innerHTML = CATS.map(c => {
       const n = STORIES.filter(s => matches(s, true) && (c.key === "marked" ? marks.has(s.id) : !c.key || s.category === c.key)).length;
-      return `<button class="tab" role="tab" type="button" data-cat="${c.key}" aria-selected="${state.cat === c.key}">${c.label}<b>${n}</b></button>`;
+      return `<button class="drawer" role="tab" type="button" data-cat="${c.key}" aria-selected="${state.cat === c.key}" aria-label="${c.label}, ${n} files">
+        <span class="n" aria-hidden="true">${n}</span>
+        <span class="holder"><span class="card">${c.label}</span></span>
+        <span class="pull" aria-hidden="true"></span>
+      </button>`;
     }).join("");
   }
 
@@ -112,7 +116,7 @@
 
   /* ---------- desk events ---------- */
   $("tabs").addEventListener("click", e => {
-    const b = e.target.closest(".tab"); if (!b) return;
+    const b = e.target.closest(".drawer"); if (!b) return;
     state.cat = b.dataset.cat; render();
   });
   $("tags").addEventListener("click", e => {
@@ -165,8 +169,12 @@
   function applyPrefs() {
     document.documentElement.style.setProperty("--fs", prefs.fs + "px");
     sheet.classList.toggle("dark", prefs.dark);
+    document.body.classList.toggle("dark", prefs.dark);
     $("lampoff").setAttribute("aria-pressed", prefs.dark);
     $("lampoff").textContent = prefs.dark ? "Lamp on" : "Lamp off";
+    $("lamp").setAttribute("aria-pressed", !prefs.dark);
+    $("lamp").setAttribute("aria-label", `Desk lamp: ${prefs.dark ? "off" : "on"}. Press to switch ${prefs.dark ? "on" : "off"}`);
+    $("lamp-label").textContent = prefs.dark ? "Lamp off" : "Lamp on";
   }
 
   function openStory(id, fromHash) {
@@ -187,6 +195,7 @@
       ["Tags", s.tags.map(t => `<span class="t">#${esc(t)}</span>`).join("")],
       ["Length", `${s.words.toLocaleString()} words · about ${mins(s.words)} min to read`]
     ];
+    if (s.via) rows.push(["Found in", esc(s.via)]);
     $("r-meta").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
     $("r-sum").textContent = s.summary;
     $("r-body").innerHTML = s.body.map((p, i) => `<p data-p="${i}">${esc(p)}</p>`).join("");
@@ -235,7 +244,9 @@
   $("next").addEventListener("click", e => e.currentTarget.dataset.id && openStory(e.currentTarget.dataset.id));
   $("bigger").addEventListener("click", () => { prefs.fs = Math.min(28, prefs.fs + 1); applyPrefs(); savePrefs(); });
   $("smaller").addEventListener("click", () => { prefs.fs = Math.max(15, prefs.fs - 1); applyPrefs(); savePrefs(); });
-  $("lampoff").addEventListener("click", () => { prefs.dark = !prefs.dark; applyPrefs(); savePrefs(); });
+  const toggleLamp = () => { prefs.dark = !prefs.dark; applyPrefs(); savePrefs(); };
+  $("lampoff").addEventListener("click", toggleLamp);
+  $("lamp").addEventListener("click", toggleLamp);
   document.addEventListener("keydown", e => {
     if (!current) return;
     if (e.key === "Escape") closeStory();

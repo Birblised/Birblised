@@ -4,90 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Night Desk</title>
-<meta name="description" content="An archive of true stories of the unexplained, scary and creepy, from the US and beyond. Sort through the case files, pick one, read it or have it read aloud.">
+<meta name="description" content="An archive of true stories of the unexplained, scary and creepy, from the US and beyond. Sort through the case files on an old writing desk, pick one, read it or have it read aloud.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Special+Elite&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="lamp" aria-hidden="true"></div>
 
-<header class="top band">
-  <div class="brand">
-    <h1>Night Desk</h1>
-    <p>True stories of the unexplained, scary and creepy, from the US and beyond. Pick a folder, read it, or let it be read to you.</p>
+<div class="desk-top">
+  <div class="leather">
+    <div class="glow" aria-hidden="true"></div>
+
+    <!-- Things standing on the desk -->
+    <section class="objects" aria-label="Desk">
+
+      <div class="plate-wrap">
+        <div class="nameplate">
+          <h1>Night Desk</h1>
+        </div>
+        <p class="intro">True stories of the unexplained, scary and creepy, from the US and beyond. Pull a drawer, pick a folder, read it, or let it be read to you.</p>
+      </div>
+
+      <!-- Banker's lamp: turns the desk light on and off -->
+      <button class="lamp-btn" id="lamp" type="button" aria-pressed="true" aria-label="Desk lamp: on. Press to switch off">
+        <svg viewBox="0 0 160 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="brass" x1="0" x2="1">
+              <stop offset="0" stop-color="#7a5a22"/><stop offset=".45" stop-color="#e9c873"/><stop offset="1" stop-color="#8a6626"/>
+            </linearGradient>
+            <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3f8a5e"/><stop offset=".6" stop-color="#14553a"/><stop offset="1" stop-color="#0b3322"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="80" cy="142" rx="56" ry="6" fill="rgba(0,0,0,.45)"/>
+          <rect x="34" y="124" width="92" height="16" rx="5" fill="url(#brass)"/>
+          <rect x="34" y="124" width="92" height="3" rx="1.5" fill="#f6dc95" opacity=".7"/>
+          <rect x="76" y="74" width="8" height="52" fill="url(#brass)"/>
+          <circle cx="80" cy="76" r="6" fill="url(#brass)"/>
+          <rect x="104" y="96" width="3" height="30" fill="#c9a24a"/>
+          <circle cx="105.5" cy="96" r="4" fill="url(#brass)"/>
+          <path class="bulb" d="M28 62 Q80 84 132 62 L132 66 Q80 90 28 66Z" fill="#fff1b8"/>
+          <path d="M18 62 Q22 26 80 22 Q138 26 142 62 Q80 74 18 62Z" fill="url(#shade)"/>
+          <path d="M30 40 Q60 28 96 28" stroke="#9fe0b8" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+          <path d="M16 62 Q80 76 144 62" stroke="url(#brass)" stroke-width="4" fill="none"/>
+        </svg>
+        <span class="obj-label" id="lamp-label">Lamp on</span>
+      </button>
+
+      <!-- Ink bottle & quill: pick a story at random -->
+      <button class="ink-btn" id="pick" type="button" aria-label="Pick a story for me">
+        <svg viewBox="0 0 120 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass" x1="0" x2="1">
+              <stop offset="0" stop-color="#0d1420"/><stop offset=".3" stop-color="#26324a"/><stop offset=".7" stop-color="#0e1524"/><stop offset="1" stop-color="#05080e"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="58" cy="142" rx="40" ry="6" fill="rgba(0,0,0,.45)"/>
+          <path class="quill" d="M64 70 C70 40 92 12 112 2 C104 22 90 48 70 74Z" fill="#efe6d2"/>
+          <path d="M66 72 L108 6" stroke="#b9ad93" stroke-width="1.5"/>
+          <rect x="18" y="66" width="80" height="74" rx="14" fill="url(#glass)"/>
+          <rect x="40" y="52" width="36" height="18" rx="3" fill="#1c1c1c"/>
+          <rect x="36" y="50" width="44" height="6" rx="3" fill="#2b2b2b"/>
+          <rect x="24" y="74" width="6" height="56" rx="3" fill="#8fa6d6" opacity=".25"/>
+          <rect x="34" y="88" width="50" height="34" rx="2" fill="#efe3c4"/>
+          <rect x="37" y="91" width="44" height="28" fill="none" stroke="#7a1d16" stroke-width="1"/>
+          <text x="59" y="104" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="10" fill="#1d1915">Pick</text>
+          <text x="59" y="115" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="9" fill="#1d1915">one</text>
+        </svg>
+        <span class="obj-label">Pick one for me</span>
+      </button>
+
+      <!-- Notepad: search and filters -->
+      <div class="notepad">
+        <label class="pad-line">
+          <span>Look for</span>
+          <input id="q" type="search" placeholder="titles, places, tags" autocomplete="off">
+        </label>
+        <div class="pad-grid">
+          <label>Region
+            <select id="region">
+              <option value="">Everywhere</option>
+              <option value="us">United States</option>
+              <option value="beyond">Beyond the US</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="status">
+              <option value="">Any</option>
+              <option>Documented</option>
+              <option>Disputed</option>
+              <option>Legend</option>
+            </select>
+          </label>
+          <label>Fright
+            <select id="fright">
+              <option value="">Any</option>
+              <option value="1-2">Gentle (1–2)</option>
+              <option value="3">Unsettling (3)</option>
+              <option value="4-5">Lamp stays on (4–5)</option>
+            </select>
+          </label>
+          <label>Sort
+            <select id="sort">
+              <option value="desk">Desk order</option>
+              <option value="old">Oldest case first</option>
+              <option value="new">Newest case first</option>
+              <option value="fright">Most frightening</option>
+              <option value="short">Shortest read</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="pad-foot">
+          <label class="check"><input id="unread" type="checkbox"> Unread only</label>
+          <button id="reset" class="btn-text" type="button">Tear off &amp; clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card-catalogue drawers: categories -->
+    <nav class="cabinet" aria-label="Categories">
+      <div class="drawers" id="tabs" role="tablist"></div>
+    </nav>
+
+    <details class="tagbox">
+      <summary>Tags <span id="tagcount"></span></summary>
+      <div id="tags" class="tags"></div>
+    </details>
+
+    <main>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="desk" id="desk"></div>
+      <div class="empty" id="empty" hidden>
+        <p>No case files match. The drawer is empty.</p>
+        <button class="btn btn-ink" type="button" id="reset2">Clear filters</button>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <p>Every story here is an original retelling of a real case or a recorded legend, with its sources listed at the end. Status tells you how solid the record is: <b>Documented</b> means the records agree on what happened, <b>Disputed</b> means the core facts are argued over, <b>Legend</b> means it was passed down with little written at the time.</p>
+      <p>Read aloud uses your browser's built-in voices. Bookmarks, reading progress and the lamp stay in this browser only.</p>
+    </footer>
   </div>
-  <div class="actions">
-    <label class="search">
-      <span class="sr">Search the case files</span>
-      <input id="q" type="search" placeholder="Search titles, places, tags" autocomplete="off">
-    </label>
-    <button id="pick" class="btn btn-ink" type="button">Pick one for me</button>
-  </div>
-</header>
-
-<nav class="tabs band" aria-label="Categories">
-  <div class="tabrow" id="tabs" role="tablist"></div>
-</nav>
-
-<section class="filters band" aria-label="Sort and filter">
-  <div class="filterrow">
-    <label>Region
-      <select id="region">
-        <option value="">Everywhere</option>
-        <option value="us">United States</option>
-        <option value="beyond">Beyond the US</option>
-      </select>
-    </label>
-    <label>Status
-      <select id="status">
-        <option value="">Any</option>
-        <option>Documented</option>
-        <option>Disputed</option>
-        <option>Legend</option>
-      </select>
-    </label>
-    <label>Fright
-      <select id="fright">
-        <option value="">Any</option>
-        <option value="1-2">Gentle (1–2)</option>
-        <option value="3">Unsettling (3)</option>
-        <option value="4-5">Lamp stays on (4–5)</option>
-      </select>
-    </label>
-    <label>Sort by
-      <select id="sort">
-        <option value="desk">Desk order</option>
-        <option value="old">Oldest case first</option>
-        <option value="new">Newest case first</option>
-        <option value="fright">Most frightening</option>
-        <option value="short">Shortest read</option>
-        <option value="title">Title A–Z</option>
-      </select>
-    </label>
-    <label class="check"><input id="unread" type="checkbox"> Unread only</label>
-    <button id="reset" class="btn btn-quiet" type="button">Clear</button>
-  </div>
-  <details class="tagbox">
-    <summary>Tags <span id="tagcount"></span></summary>
-    <div id="tags" class="tags"></div>
-  </details>
-</section>
-
-<main class="band desk-wrap">
-  <p class="count" id="count" aria-live="polite"></p>
-  <div class="desk" id="desk"></div>
-  <div class="empty" id="empty" hidden>
-    <p>No case files match. The drawer is empty.</p>
-    <button class="btn btn-ink" type="button" id="reset2">Clear filters</button>
-  </div>
-</main>
-
-<footer class="band foot">
-  <p>Every story here is an original retelling of a real case or a recorded legend, with its sources listed at the end. Status tells you how solid the record is: <b>Documented</b> means the records agree on what happened, <b>Disputed</b> means the core facts are argued over, <b>Legend</b> means it was passed down with little written at the time.</p>
-  <p>Read aloud uses your browser's built-in voices. Bookmarks and reading progress stay in this browser only.</p>
-</footer>
+</div>
 
 <!-- Reader -->
 <div class="reader" id="reader" hidden>
@@ -103,6 +163,7 @@
       </div>
     </div>
     <div class="paper" id="paper">
+      <span class="clip" aria-hidden="true"></span>
       <p class="r-case" id="r-case"></p>
       <h2 id="r-title"></h2>
       <dl class="meta" id="r-meta"></dl>
@@ -118,12 +179,14 @@
         <button class="btn btn-ink" type="button" id="next">Next file</button>
       </div>
     </div>
+    <!-- The wireless set: read aloud -->
     <div class="player" id="player">
+      <div class="grille" aria-hidden="true"></div>
       <div class="p-btns">
-        <button class="btn btn-quiet icon" type="button" id="back" aria-label="Previous paragraph">⏮</button>
-        <button class="btn btn-play" type="button" id="play">Read aloud</button>
-        <button class="btn btn-quiet icon" type="button" id="fwd" aria-label="Next paragraph">⏭</button>
-        <button class="btn btn-quiet" type="button" id="stop">Stop</button>
+        <button class="knob-btn icon" type="button" id="back" aria-label="Previous paragraph">⏮</button>
+        <button class="knob-btn play" type="button" id="play">Read aloud</button>
+        <button class="knob-btn icon" type="button" id="fwd" aria-label="Next paragraph">⏭</button>
+        <button class="knob-btn" type="button" id="stop">Stop</button>
       </div>
       <div class="p-opts">
         <label>Voice <select id="voice"></select></label>

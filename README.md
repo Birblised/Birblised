@@ -1,6 +1,12 @@
 # Night Desk
 
-An archive of true stories of the unexplained, scary and creepy, from the US and beyond, laid out like case folders on a desk at night.
+An archive of true stories of the unexplained, scary and creepy, from the US and beyond, laid out as case folders on a classic writing desk: green leather inlaid in mahogany. The things on the desk are the controls:
+
+- **Banker's lamp**: switches the desk light (and the reader's paper) between day and night.
+- **Ink bottle and quill**: picks a story you haven't read.
+- **Notepad**: search, region, status, fright, sort and unread-only.
+- **Card-catalogue drawers**: categories (All, Unexplained, Scary, Creepy, Bookmarked).
+- **Wireless set** (in the reader): read aloud.
 
 - **Sort through** the folders by category tab (Unexplained, Scary, Creepy, Bookmarked), region (US / beyond), status (Documented, Disputed, Legend), fright level and tags, or search.
 - **Pick** a file yourself, or press *Pick one for me* for a random one you haven't read.
@@ -14,5 +20,7 @@ It's a static site with no build step: open `index.html`, or turn on GitHub Page
 ## Adding stories
 
 Stories live in [`js/stories.js`](js/stories.js). Copy an entry and fill in the fields described at the top of that file.
+
+Some cases come from the [AFU (Archives for the Unexplained) download library](https://files.afu.se/Downloads/), which holds scans and translations of original documents, such as the 1946 Kölmjärv search report and the Ariel School press file. Those entries carry a `via` field and link the exact AFU folder. The [Archive-It collection 15224](https://archive-it.org/collections/15224) is another source to mine.
 
 On sourcing: the stories here are original retellings of documented cases and recorded legends, each with links to its sources. Please don't paste in other people's posts (Reddit, creepypasta sites, forums) without the author's permission. Retell the case in your own words, or link to the original.
