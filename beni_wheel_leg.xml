@@ -1,0 +1,251 @@
+<!--
+  Compact two-wheeled, self-balancing wheel-legged robot (inspired by Mondo Robotics' Beni).
+
+  Mass budget (total 1.75 kg):
+    torso 1.000 | thigh 2 x 0.100 | shin + hub motor 2 x 0.100 | wheel 2 x 0.175
+
+  Frames: x forward, y left, z up. All pitch joints rotate about +y, on both sides,
+  so left and right legs share the same sign convention:
+    hip   > 0 : thigh swings backwards (knee moves to -x)
+    knee  < 0 : shin folds forward again (Z-shaped leg, wheel under the hip when knee = -2*hip)
+    wheel > 0 : robot rolls forward (+x)
+
+  qpos layout (13): [x y z qw qx qy qz | hip_L knee_L wheel_L | hip_R knee_R wheel_R]
+  qvel layout (12): [vx vy vz wx wy wz | hip_L knee_L wheel_L | hip_R knee_R wheel_R]
+  ctrl layout  (6): [hip_L knee_L hip_R knee_R | wheel_L wheel_R]
+
+  Collision bitmasks (contact if (A.contype & B.conaffinity) or (B.contype & A.conaffinity)):
+    bit 0 (1) world / floor     contype=1  conaffinity=14
+    bit 1 (2) torso             contype=2  conaffinity=1
+    bit 2 (4) thighs and shins  contype=4  conaffinity=1
+    bit 3 (8) wheels            contype=8  conaffinity=1
+  Robot geoms only list the world in conaffinity, so no robot part collides with another.
+  Visual-only geoms use contype=conaffinity=0 and zero density.
+-->
+<mujoco model="beni_wheel_leg">
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+
+  <statistic center="0 0 0.12" extent="0.5" meansize="0.03"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="150" elevation="-20" offwidth="1280" offheight="720"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.35 0.55 0.75" rgb2="0 0 0"
+             width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" mark="edge" rgb1="0.22 0.26 0.30"
+             rgb2="0.12 0.15 0.18" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="10 10"
+              reflectance="0.15"/>
+
+    <material name="shell"  rgba="0.93 0.93 0.90 1" specular="0.4" shininess="0.6"/>
+    <material name="accent" rgba="1.00 0.55 0.10 1" specular="0.3" shininess="0.4"/>
+    <material name="face"   rgba="0.05 0.06 0.08 1" specular="0.8" shininess="0.9"/>
+    <material name="eye"    rgba="0.30 0.85 1.00 1" emission="0.8"/>
+    <material name="limb"   rgba="0.22 0.23 0.26 1" specular="0.3" shininess="0.4"/>
+    <material name="motor"  rgba="0.45 0.46 0.50 1" specular="0.5" shininess="0.6"/>
+    <material name="tire"   rgba="0.06 0.06 0.06 1" specular="0.1" shininess="0.1"/>
+    <material name="rim"    rgba="0.70 0.72 0.75 1" specular="0.6" shininess="0.7"/>
+  </asset>
+
+  <default>
+    <default class="beni">
+      <geom solref="0.004 1" solimp="0.9 0.95 0.001"/>
+      <site group="4" rgba="1 0 0 0.5"/>
+
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="1" density="0"/>
+      </default>
+
+      <default class="torso_col">
+        <geom contype="2" conaffinity="1" condim="3" friction="0.8 0.01 0.001" density="0"
+              material="shell"/>
+      </default>
+
+      <default class="limb_col">
+        <geom type="capsule" contype="4" conaffinity="1" condim="3" friction="0.8 0.01 0.001"
+              material="limb"/>
+      </default>
+
+      <default class="wheel_col">
+        <!-- High-friction rubber tire; condim 4 adds torsional friction for stable turning. -->
+        <geom type="cylinder" contype="8" conaffinity="1" condim="4" friction="1.5 0.02 0.001"
+              priority="1" material="tire"/>
+      </default>
+
+      <default class="hip">
+        <joint type="hinge" axis="0 1 0" range="-1.2 2.4" armature="0.005" damping="0.05"
+               frictionloss="0.01"/>
+        <position kp="12" kv="0.3" ctrlrange="-1.2 2.4" forcerange="-4 4"/>
+      </default>
+
+      <default class="knee">
+        <!-- Passive spring pulls the knee toward straight (springref=0): it unloads the
+             actuator while crouched and stores energy for jumps. -->
+        <joint type="hinge" axis="0 1 0" range="-2.6 0.1" armature="0.005" damping="0.02"
+               stiffness="0.35" springref="0" frictionloss="0.01"/>
+        <position kp="12" kv="0.3" ctrlrange="-2.6 0.1" forcerange="-4 4"/>
+      </default>
+
+      <default class="wheel">
+        <!-- Unlimited continuous hinge. Damping stands in for motor back-EMF. -->
+        <joint type="hinge" axis="0 1 0" limited="false" armature="0.0002" damping="0.003"
+               frictionloss="0.001"/>
+        <!-- Torque control: ctrl is wheel torque in N*m. -->
+        <motor gear="1" ctrlrange="-0.8 0.8" forcerange="-0.8 0.8"/>
+      </default>
+    </default>
+  </default>
+
+  <worldbody>
+    <light name="sun" pos="0 0 3" dir="0 0 -1" directional="true" diffuse="0.6 0.6 0.6"
+           specular="0.2 0.2 0.2" castshadow="true"/>
+    <light name="fill" pos="1 -1 1.5" dir="-1 1 -1" diffuse="0.25 0.25 0.25" castshadow="false"/>
+
+    <geom name="floor" type="plane" size="0 0 0.05" material="groundplane"
+          contype="1" conaffinity="14" condim="3" friction="1.0 0.005 0.0001"/>
+
+    <body name="torso" pos="0 0 0.165" childclass="beni">
+      <freejoint name="root"/>
+      <!-- 12 x 10 x 10 cm solid box, 1.0 kg -->
+      <inertial pos="0 0 0" mass="1.0" diaginertia="0.002033 0.001667 0.002033"/>
+
+      <light name="spot" mode="trackcom" pos="0 0 1.5" dir="0 0 -1" diffuse="0.5 0.5 0.5"
+             cutoff="40" castshadow="true"/>
+      <camera name="track" mode="trackcom" pos="0.55 -0.55 0.30" xyaxes="0.707 0.707 0 -0.25 0.25 0.935"/>
+      <camera name="side" mode="trackcom" pos="0 -0.7 0.05" xyaxes="1 0 0 0 0 1"/>
+
+      <site name="imu" pos="0 0 0" size="0.008" type="sphere"/>
+
+      <!-- Rounded box chassis: 10 cm deep (x) x 12 cm wide (y) x 10 cm tall (z), 1.5 cm edge
+           radius in the side (xz) profile so it can rock and roll during fall recovery. -->
+      <geom name="torso_core_x" class="torso_col" type="box" size="0.050 0.060 0.035"/>
+      <geom name="torso_core_z" class="torso_col" type="box" size="0.035 0.060 0.050"/>
+      <geom name="torso_edge_ft" class="torso_col" type="cylinder" size="0.015"
+            fromto=" 0.035 -0.06  0.035  0.035 0.06  0.035"/>
+      <geom name="torso_edge_fb" class="torso_col" type="cylinder" size="0.015"
+            fromto=" 0.035 -0.06 -0.035  0.035 0.06 -0.035"/>
+      <geom name="torso_edge_bt" class="torso_col" type="cylinder" size="0.015"
+            fromto="-0.035 -0.06  0.035 -0.035 0.06  0.035"/>
+      <geom name="torso_edge_bb" class="torso_col" type="cylinder" size="0.015"
+            fromto="-0.035 -0.06 -0.035 -0.035 0.06 -0.035"/>
+
+      <!-- Cosmetics -->
+      <geom name="face" class="visual" type="box" size="0.002 0.045 0.028" pos="0.0505 0 0.008"
+            material="face"/>
+      <geom name="eye_L" class="visual" type="cylinder" size="0.007 0.001" pos="0.0525 0.018 0.012"
+            zaxis="1 0 0" material="eye"/>
+      <geom name="eye_R" class="visual" type="cylinder" size="0.007 0.001" pos="0.0525 -0.018 0.012"
+            zaxis="1 0 0" material="eye"/>
+      <geom name="stripe" class="visual" type="box" size="0.030 0.0605 0.0012" pos="0 0 0.0510"
+            material="accent"/>
+      <geom name="hip_cap_L" class="visual" type="cylinder" size="0.018 0.003" pos="0 0.063 0"
+            zaxis="0 1 0" material="accent"/>
+      <geom name="hip_cap_R" class="visual" type="cylinder" size="0.018 0.003" pos="0 -0.063 0"
+            zaxis="0 1 0" material="accent"/>
+
+      <!-- ===================== LEFT LEG ===================== -->
+      <body name="thigh_L" pos="0 0.072 0">
+        <joint name="hip_L" class="hip"/>
+        <geom name="thigh_L" class="limb_col" fromto="0 0 0 0 0 -0.07" size="0.011" mass="0.1"/>
+        <body name="shin_L" pos="0 0 -0.07">
+          <joint name="knee_L" class="knee"/>
+          <geom name="knee_cap_L" class="visual" type="cylinder" size="0.013 0.012" zaxis="0 1 0"
+                material="motor"/>
+          <geom name="shin_L" class="limb_col" fromto="0 0 0 0 0 -0.07" size="0.010" mass="0.06"/>
+          <geom name="hub_motor_L" class="visual" type="cylinder" size="0.016"
+                fromto="0 0 -0.07 0 0.014 -0.07" material="motor" mass="0.04"/>
+          <body name="wheel_L" pos="0 0.024 -0.07">
+            <joint name="wheel_L" class="wheel"/>
+            <geom name="wheel_L" class="wheel_col" size="0.04" fromto="0 -0.01 0 0 0.01 0"
+                  mass="0.175"/>
+            <geom name="rim_L" class="visual" type="cylinder" size="0.028"
+                  fromto="0 -0.0105 0 0 0.0105 0" material="rim"/>
+            <geom name="hubcap_L" class="visual" type="cylinder" size="0.010"
+                  fromto="0 0.0105 0 0 0.013 0" material="accent"/>
+            <geom name="spoke_L" class="visual" type="box" size="0.026 0.0108 0.003" material="motor"/>
+            <site name="wheel_L_touch" type="cylinder" size="0.043 0.012" zaxis="0 1 0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- ===================== RIGHT LEG ==================== -->
+      <body name="thigh_R" pos="0 -0.072 0">
+        <joint name="hip_R" class="hip"/>
+        <geom name="thigh_R" class="limb_col" fromto="0 0 0 0 0 -0.07" size="0.011" mass="0.1"/>
+        <body name="shin_R" pos="0 0 -0.07">
+          <joint name="knee_R" class="knee"/>
+          <geom name="knee_cap_R" class="visual" type="cylinder" size="0.013 0.012" zaxis="0 1 0"
+                material="motor"/>
+          <geom name="shin_R" class="limb_col" fromto="0 0 0 0 0 -0.07" size="0.010" mass="0.06"/>
+          <geom name="hub_motor_R" class="visual" type="cylinder" size="0.016"
+                fromto="0 0 -0.07 0 -0.014 -0.07" material="motor" mass="0.04"/>
+          <body name="wheel_R" pos="0 -0.024 -0.07">
+            <joint name="wheel_R" class="wheel"/>
+            <geom name="wheel_R" class="wheel_col" size="0.04" fromto="0 -0.01 0 0 0.01 0"
+                  mass="0.175"/>
+            <geom name="rim_R" class="visual" type="cylinder" size="0.028"
+                  fromto="0 -0.0105 0 0 0.0105 0" material="rim"/>
+            <geom name="hubcap_R" class="visual" type="cylinder" size="0.010"
+                  fromto="0 -0.0105 0 0 -0.013 0" material="accent"/>
+            <geom name="spoke_R" class="visual" type="box" size="0.026 0.0108 0.003" material="motor"/>
+            <site name="wheel_R_touch" type="cylinder" size="0.043 0.012" zaxis="0 1 0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Leg servos: ctrl is the target joint angle (rad). -->
+    <position name="hip_L"  class="hip"  joint="hip_L"/>
+    <position name="knee_L" class="knee" joint="knee_L"/>
+    <position name="hip_R"  class="hip"  joint="hip_R"/>
+    <position name="knee_R" class="knee" joint="knee_R"/>
+    <!-- Wheel hub motors: ctrl is torque (N*m). -->
+    <motor name="wheel_L" class="wheel" joint="wheel_L"/>
+    <motor name="wheel_R" class="wheel" joint="wheel_R"/>
+  </actuator>
+
+  <sensor>
+    <!-- Onboard IMU at the torso centre of mass -->
+    <framequat     name="imu_quat" objtype="site" objname="imu"/>
+    <gyro          name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_acc"  site="imu"/>
+
+    <!-- Joint encoders -->
+    <jointpos name="hip_L_pos"  joint="hip_L"/>
+    <jointpos name="knee_L_pos" joint="knee_L"/>
+    <jointpos name="hip_R_pos"  joint="hip_R"/>
+    <jointpos name="knee_R_pos" joint="knee_R"/>
+    <jointvel name="hip_L_vel"  joint="hip_L"/>
+    <jointvel name="knee_L_vel" joint="knee_L"/>
+    <jointvel name="hip_R_vel"  joint="hip_R"/>
+    <jointvel name="knee_R_vel" joint="knee_R"/>
+    <jointvel name="wheel_L_vel" joint="wheel_L"/>
+    <jointvel name="wheel_R_vel" joint="wheel_R"/>
+
+    <!-- Privileged signals (critic / reward only, not on the real robot) -->
+    <framepos    name="torso_pos"    objtype="site" objname="imu"/>
+    <velocimeter name="torso_linvel" site="imu"/>
+    <touch       name="wheel_L_contact" site="wheel_L_touch"/>
+    <touch       name="wheel_R_contact" site="wheel_R_touch"/>
+  </sensor>
+
+  <keyframe>
+    <!-- Standing / crouched: torso level, legs settled under the servo + knee spring, and the
+         knee chosen so the whole-body COM is directly above the wheel axles (an unstable
+         equilibrium: the wheels must balance it). ctrl holds the pose; wheel torque = 0. -->
+    <key name="home"        qpos="0 0 0.16499 1 0 0 0 0.5 -0.93184 0 0.5 -0.93184 0" ctrl="0.5 -0.94393 0.5 -0.94393 0 0"/>
+    <key name="standing"    qpos="0 0 0.16499 1 0 0 0 0.5 -0.93184 0 0.5 -0.93184 0" ctrl="0.5 -0.94393 0.5 -0.94393 0 0"/>
+    <key name="crouched"    qpos="0 0 0.10604 1 0 0 0 1.2 -2.1505 0 1.2 -2.1505 0" ctrl="1.2 -2.1838 1.2 -2.1838 0 0"/>
+    <!-- Lying on its back (torso pitched ~ -90 deg, face up), settled at rest on the floor. -->
+    <key name="fallen_back" qpos="0 0 0.05182 0.72635 0 -0.68732 0 0.52153 -0.96263 0 0.52153 -0.96263 0" ctrl="0.5 -1 0.5 -1 0 0"/>
+  </keyframe>
+</mujoco>
