@@ -92,6 +92,8 @@ def build(artifact: bool) -> str:
         return uris[base]
     html = re.sub(r"assets/img/([a-z0-9-]+)\.jpg", swap, html)
     html = html.replace("assets/img/favicon.svg", data_uri(IMG / "favicon.svg", "image/svg+xml"))
+    css = css.replace("../img/robertson-hunting-ancient.png",
+                      data_uri(IMG / "robertson-hunting-ancient.png", "image/png"))
 
     html = html.replace('<link rel="stylesheet" href="assets/css/styles.css">',
                         "<style>\n" + css + (MAP_CARD_CSS if artifact else "") + "</style>")
