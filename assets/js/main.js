@@ -53,7 +53,7 @@ const closeLightbox = () => {
 document.querySelectorAll("[data-full]").forEach((btn) => {
   btn.addEventListener("click", () => {
     lastFocus = btn;
-    lightboxImg.src = btn.dataset.full;
+    lightboxImg.src = btn.dataset.full || btn.querySelector("img").src;
     lightboxImg.alt = btn.querySelector("img")?.alt || "";
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
@@ -114,5 +114,5 @@ form.addEventListener("submit", (e) => {
   ];
   const subject = `Enquiry: ${data.get("interest")} (${data.get("name")})`;
   window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-  status.textContent = "Your email app should open with the enquiry ready to send.";
+  status.textContent = `Your email app should open with the enquiry ready to send. If it doesn’t, email ${ENQUIRY_EMAIL}.`;
 });
