@@ -1,25 +1,39 @@
-/* West Ilsley Fishing Lodge — natural, professional palette drawn from the Berg:
-   deep grassland green, sandstone cream, rock-art ochre. */
+/* West Ilsley Fishing Lodge: a Highland-estate look for a Drakensberg lodge.
+   Loch green, heather, whisky amber and oatmeal, with an original tartan sett. */
 
 :root {
-  --forest: #22332a;
-  --forest-2: #2f4537;
-  --moss: #5e7a52;
-  --sage: #dfe6cf;
-  --cream: #f6f1e7;
-  --paper: #fbf8f2;
-  --sand: #e9dfc9;
-  --ochre: #b9853f;
-  --ochre-dark: #94672b;
-  --ink: #1f2621;
-  --muted: #5b655d;
-  --line: rgba(34, 51, 42, .14);
+  --forest: #1d3330;
+  --forest-2: #2a4541;
+  --moss: #5f7148;
+  --sage: #e3e0d0;
+  --cream: #f2ede1;
+  --paper: #faf7f0;
+  --sand: #e6d8bd;
+  --ochre: #b5701e;
+  --ochre-dark: #8c5413;
+  --heather: #7b4f76;
+  --heather-soft: #c3a6bf;
+  --ink: #1c2422;
+  --muted: #56605c;
+  --line: rgba(29, 51, 48, .15);
 
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --serif: "Cormorant Garamond", "Garamond", Georgia, serif;
+  --text: "EB Garamond", "Garamond", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --radius: 6px;
-  --shadow: 0 18px 40px -24px rgba(20, 30, 24, .45);
+  /* Original West Ilsley sett: loch green ground, heather and slate stripes,
+     a fine whisky-amber overcheck. */
+  --sett: repeating-linear-gradient(90deg,
+      transparent 0 26px, rgba(123,79,118,.55) 26px 38px, transparent 38px 42px,
+      rgba(181,112,30,.85) 42px 44px, transparent 44px 48px, rgba(123,79,118,.55) 48px 60px,
+      transparent 60px 86px, rgba(8,16,15,.45) 86px 110px, transparent 110px 120px),
+    repeating-linear-gradient(0deg,
+      transparent 0 26px, rgba(123,79,118,.55) 26px 38px, transparent 38px 42px,
+      rgba(181,112,30,.85) 42px 44px, transparent 44px 48px, rgba(123,79,118,.55) 48px 60px,
+      transparent 60px 86px, rgba(8,16,15,.45) 86px 110px, transparent 110px 120px);
+
+  --radius: 4px;
+  --shadow: 0 18px 40px -24px rgba(16, 28, 26, .5);
   --container: 1140px;
   --header-h: 76px;
 }
@@ -43,14 +57,15 @@ img { max-width: 100%; display: block; }
 
 h1, h2, h3 {
   font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.15;
+  font-weight: 600;
+  line-height: 1.1;
   margin: 0 0 .6em;
   letter-spacing: -.01em;
 }
-h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
-h3 { font-size: 1.35rem; font-weight: 500; }
+h2 { font-size: clamp(2.1rem, 4vw, 3.1rem); }
+h3 { font-size: 1.55rem; font-weight: 600; }
 p { margin: 0 0 1em; }
+p, li, dd, blockquote { font-family: var(--text); font-size: 1.15rem; }
 
 a { color: var(--forest); }
 
@@ -80,7 +95,7 @@ a { color: var(--forest); }
 }
 .eyebrow-dark { color: var(--ochre-dark); }
 
-.lead { font-size: 1.2rem; color: var(--ink); }
+.lead { font-size: 1.32rem; color: var(--ink); }
 
 /* Buttons */
 .btn {
@@ -175,15 +190,16 @@ a { color: var(--forest); }
 .hero-shade {
   position: absolute; inset: 0; z-index: -1;
   background:
+    linear-gradient(90deg, rgba(14,24,22,.55) 0%, rgba(14,24,22,.2) 45%, rgba(14,24,22,0) 65%),
     linear-gradient(180deg, rgba(18,28,22,.55) 0%, rgba(18,28,22,0) 26%),
     linear-gradient(0deg, rgba(18,28,22,.82) 0%, rgba(18,28,22,.35) 42%, rgba(18,28,22,0) 70%);
 }
 .hero-content { padding-bottom: clamp(5rem, 12vh, 8rem); }
 .hero h1 {
-  font-size: clamp(3rem, 8vw, 6.2rem); font-weight: 300; line-height: .98; margin-bottom: .35em;
+  font-size: clamp(3.2rem, 8.5vw, 6.8rem); font-weight: 500; line-height: .95; margin-bottom: .35em;
   text-shadow: 0 2px 30px rgba(0,0,0,.25);
 }
-.hero h1 em { font-style: italic; font-weight: 300; color: var(--sand); }
+.hero h1 em { font-style: italic; font-weight: 500; color: var(--sand); }
 .hero-lede { font-size: clamp(1.1rem, 1.8vw, 1.3rem); max-width: 34ch; opacity: .95; margin-bottom: 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 .hero-scroll {
@@ -198,13 +214,16 @@ a { color: var(--forest); }
 @media (max-width: 600px) { .hero-scroll { display: none; } }
 
 /* Facts */
-.facts { background: var(--forest); color: var(--cream); }
+.facts {
+  background: linear-gradient(rgba(20,36,34,.74), rgba(20,36,34,.74)), var(--sett), var(--forest);
+  color: var(--cream);
+}
 .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .fact { padding: 2.2rem 1.5rem; border-left: 1px solid rgba(246,241,231,.14); display: flex; flex-direction: column; gap: .3rem; }
 .fact:first-child { border-left: 0; padding-left: 0; }
 .fact-num { font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; color: #fff; }
 .fact-num small { font-size: .45em; margin-left: .15em; color: var(--sand); font-family: var(--sans); letter-spacing: .05em; }
-.fact-label { font-size: .9rem; color: rgba(246,241,231,.78); }
+.fact-label { font-family: var(--text); font-size: 1.05rem; color: rgba(246,241,231,.8); }
 @media (max-width: 760px) {
   .facts-grid { grid-template-columns: 1fr 1fr; }
   .fact { padding: 1.6rem 1rem; }
@@ -230,8 +249,8 @@ a { color: var(--forest); }
   padding: 2rem 1.6rem; transition: transform .3s, box-shadow .3s;
 }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.card-icon { width: 46px; height: 46px; color: var(--moss); margin-bottom: 1.2rem; }
-.card p { color: var(--muted); font-size: .98rem; margin: 0; }
+.card-icon { width: 46px; height: 46px; color: var(--heather); margin-bottom: 1.2rem; }
+.card p { color: var(--muted); font-size: 1.08rem; margin: 0; }
 @media (max-width: 1000px) { .cards { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
 
@@ -262,9 +281,9 @@ a { color: var(--forest); }
 /* Explore */
 .explore { background: var(--paper); }
 .explore-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.explore-item { border-top: 2px solid var(--forest); padding-top: 1.3rem; }
+.explore-item { border-top: 3px double var(--heather); padding-top: 1.3rem; }
 .explore-num { font: 600 .8rem/1 var(--sans); letter-spacing: .15em; color: var(--ochre-dark); display: block; margin-bottom: 1rem; }
-.explore-item p { color: var(--muted); font-size: .98rem; }
+.explore-item p { color: var(--muted); font-size: 1.08rem; }
 .explore-wide { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 21 / 9; }
 .explore-wide img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 @media (max-width: 960px) { .explore-grid { grid-template-columns: 1fr 1fr; } }
@@ -273,8 +292,8 @@ a { color: var(--forest); }
 /* Whisky */
 .whisky {
   background:
-    radial-gradient(ellipse at 75% 60%, rgba(185,133,63,.22), transparent 55%),
-    #1c2620;
+    radial-gradient(ellipse at 75% 60%, rgba(181,112,30,.25), transparent 55%),
+    linear-gradient(rgba(22,30,29,.86), rgba(22,30,29,.86)), var(--sett), #1d2a28;
   color: var(--cream);
 }
 .whisky h2 { color: #fff; }
@@ -292,7 +311,7 @@ a { color: var(--forest); }
 .places { margin: 2rem 0 0; }
 .places > div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
 .places dt { font-weight: 600; display: flex; align-items: center; gap: .65rem; }
-.places dd { margin: .3rem 0 0 1.6rem; color: var(--muted); font-size: .98rem; }
+.places dd { margin: .3rem 0 0 1.6rem; color: var(--muted); font-size: 1.08rem; }
 .pin { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--ochre); flex: none; }
 .site-plan { margin: 0; }
 .site-plan svg { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
@@ -371,7 +390,7 @@ a { color: var(--forest); }
 @media (max-width: 600px) { .enquiry-form { grid-template-columns: 1fr; } }
 
 /* Footer */
-.site-footer { background: #17201b; color: rgba(246,241,231,.7); padding: 3rem 0; font-size: .92rem; }
+.site-footer { background: linear-gradient(rgba(16,24,23,.92), rgba(16,24,23,.92)), var(--sett), #141d1c; color: rgba(246,241,231,.7); padding: 3rem 0; font-size: .92rem; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 1.5rem 3rem; align-items: start; }
 .footer-brand { font-family: var(--serif); font-size: 1.3rem; color: #fff; margin-bottom: .3rem; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
@@ -387,3 +406,21 @@ a { color: var(--forest); }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .hero-scroll span { animation: none; }
 }
+
+/* Scottish touches */
+.tartan-rule { height: 30px; background: var(--sett), var(--forest); background-position: 0 -20px; border-block: 1px solid rgba(0,0,0,.3); }
+.ornament { display: flex; align-items: center; gap: 1rem; color: var(--heather); margin: 0 0 1.4rem; max-width: 260px; }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .5; }
+.ornament svg { width: 30px; height: 30px; flex: none; }
+.center .ornament, .ornament.center { margin-inline: auto; }
+.whisky .ornament, .enquire .ornament { color: var(--heather-soft); }
+.gaelic { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.35rem; color: var(--ochre); margin: -.6rem 0 1.2rem; }
+.footer-gaelic { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--sand); margin: 0 0 .2rem; }
+.eyebrow { font-family: var(--serif); font-size: 1.02rem; letter-spacing: .14em; font-weight: 600; }
+.band-quote p { font-weight: 500; }
+.explore-num { width: 30px; height: 30px; color: var(--heather); margin-bottom: .8rem; }
+.whisky-art svg use { color: var(--heather-soft); }
+.site-nav a:not(.btn) { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; letter-spacing: .01em; }
+.site-nav li, .site-footer nav { font-family: var(--serif); font-size: 1.1rem; }
+.hero .eyebrow { text-shadow: 0 1px 12px rgba(0,0,0,.55); color: #f2ead8; }
+@media (max-width: 960px) { .site-nav li a:not(.btn) { font-size: 1.25rem; } }

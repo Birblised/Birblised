@@ -49,7 +49,7 @@ MAP_CARD_CSS = """
 SEARCH_META = ('<meta name="claude:search" content="A one-page website for a fly fishing lodge in '
                'the Southern Drakensberg, South Africa. Visitors read about trout fishing on a river '
                'and two dams, walks, rock art, birding and a whisky barn, browse a photo gallery, '
-               'find GPS directions and send a booking enquiry. Natural, earthy design with full-width '
+               'find GPS directions and send a booking enquiry. Scottish Highland-lodge styling with tartan bands, thistle emblems and full-width '
                'mountain photography.">')
 
 # Puts typed form values back if the hosted page reloads (artifact hosts only).
